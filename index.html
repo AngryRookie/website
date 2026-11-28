@@ -3,520 +3,654 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MorningStudio | 动物囤囤乐 - 欢乐消除游戏</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
+    <title>MorningStudio | 拼豆工坊 · 飞花诗词 · 叠个三消</title>
+    <meta name="description" content="MorningStudio 休闲游戏工作室：拼豆工坊、飞花诗词、叠个三消。三款轻松上手的休闲游戏，把碎片时间拼成小小的快乐。">
+    <meta property="og:title" content="MorningStudio | 三款轻松上手的休闲游戏">
+    <meta property="og:description" content="拼出一幅画，拼回一首诗，叠出一次爽快消除。">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23ff8a5b%22/><circle cx=%2250%22 cy=%2250%22 r=%2220%22 fill=%22%23fff8e8%22/></svg>">
     <style>
         :root {
-            --primary: #FF9E6D;  /* 主色调 - 温暖橙色 */
-            --secondary: #6DC0D5; /* 辅助色 - 清新蓝色 */
-            --accent: #A3D9B1;   /* 强调色 - 自然绿色 */
-            --light: #FFF9F2;    /* 浅色背景 */
-            --dark: #3A3A5A;     /* 深色文字 */
-            --transition: all 0.3s ease;
+            --ink: #24262d;
+            --muted: #6f7280;
+            --cream: #fbf7f0;
+            --paper: #fffdfa;
+            --line: rgba(36, 38, 45, 0.1);
+            --brand: #ff8a5b;
+            --brand-dark: #e56b3f;
+            --shadow-sm: 0 4px 18px rgba(53, 42, 30, 0.06);
+            --shadow-md: 0 14px 40px rgba(53, 42, 30, 0.1);
+            --shadow-lg: 0 24px 70px rgba(53, 42, 30, 0.16);
+            --radius: 20px;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
         body {
-            background: linear-gradient(135deg, var(--light) 0%, #ffffff 100%);
-            color: var(--dark);
-            line-height: 1.6;
-            min-height: 100vh;
+            margin: 0;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", sans-serif;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
         }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
+
+        img { display: block; max-width: 100%; }
+        a { color: inherit; text-decoration: none; }
+        button { font-family: inherit; }
+        ::selection { background: #ffd6c2; color: var(--ink); }
+
+        .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+        .skip-link {
+            position: absolute; left: -999px; top: 8px; z-index: 100;
+            background: var(--ink); color: white; padding: 8px 14px; border-radius: 8px;
         }
-        
-        /* 头部样式 */
-        header {
-            background: url('https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
-            background-blend-mode: overlay;
-            background-color: rgba(67, 97, 238, 0.85);
-            color: white;
-            padding: 2rem 1rem;
-            text-align: center;
-            position: relative;
-            border-radius: 0 0 20px 20px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        .skip-link:focus { left: 12px; }
+
+        /* ---------- 导航 ---------- */
+        .site-header {
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(251, 247, 240, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s, box-shadow 0.3s;
         }
-        
-        .logo {
-            font-size: 2.8rem;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
+        .site-header.is-scrolled {
+            border-bottom-color: var(--line);
+            box-shadow: 0 6px 22px rgba(53, 42, 30, 0.05);
         }
-        
-        .logo span {
-            background: linear-gradient(45deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        .nav {
+            height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
         }
-        
-        .logo-icon {
-            font-size: 2.5rem;
-            animation: bounce 2s infinite;
+        .brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+        .brand-mark {
+            width: 34px; height: 34px; border-radius: 11px;
+            background: linear-gradient(145deg, #ff9d6b, #ff7550);
+            display: grid; place-items: center;
+            box-shadow: 0 5px 14px rgba(255, 138, 91, 0.35);
         }
-        
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+        .brand-mark::after {
+            content: ""; width: 14px; height: 14px; border-radius: 50%;
+            background: #fff6dc; box-shadow: 0 0 0 4px rgba(255, 246, 220, 0.28);
         }
-        
-        .tagline {
-            font-size: 1.8rem;
-            font-weight: 300;
-            max-width: 700px;
-            margin: 0 auto 1.5rem;
-            opacity: 0.95;
+        .brand-name { font-weight: 800; letter-spacing: -0.02em; font-size: 1.05rem; }
+        .brand-name small {
+            display: block; font-size: 0.58rem; letter-spacing: 0.24em;
+            color: var(--muted); font-weight: 700; line-height: 1;
         }
-        
-        /* 游戏介绍区域 */
-        .game-intro {
-            display: flex;
-            align-items: center;
-            gap: 40px;
-            padding: 4rem 1rem;
-            flex-wrap: wrap;
+        .nav-links { display: flex; align-items: center; gap: 32px; font-size: 0.92rem; font-weight: 600; color: #555862; }
+        .nav-links a { transition: color 0.25s; }
+        .nav-links a:hover { color: var(--brand-dark); }
+        .nav-links .nav-contact {
+            border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px;
+            background: var(--paper);
         }
-        
-        .game-info {
-            flex: 1;
-            min-width: 300px;
+        .nav-links .nav-contact:hover { border-color: var(--brand); }
+
+        /* ---------- 通用标题 ---------- */
+        .eyebrow {
+            font-size: 0.72rem; letter-spacing: 0.24em; font-weight: 800;
+            color: var(--brand-dark); text-transform: uppercase; margin-bottom: 14px;
         }
-        
-        .game-title {
-            font-size: 3rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 15px;
+        .section-head { max-width: 720px; margin-bottom: 46px; }
+        .section-head h2 {
+            font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2;
+            letter-spacing: -0.035em; margin: 0 0 14px; font-weight: 800;
         }
-        
-        .game-title::after {
-            content: "";
-            flex: 1;
-            height: 3px;
-            background: linear-gradient(to right, var(--primary), var(--accent));
+        .section-head p { color: var(--muted); font-size: 1.05rem; margin: 0; }
+
+        /* ---------- 首屏 ---------- */
+        .hero { position: relative; padding: 88px 0 78px; overflow: hidden; }
+        .hero::before {
+            content: ""; position: absolute; z-index: -1;
+            width: 620px; height: 620px; border-radius: 50%;
+            right: -170px; top: -230px;
+            background: radial-gradient(circle, rgba(255, 184, 143, 0.32), rgba(255, 184, 143, 0) 68%);
         }
-        
-        .game-screenshot {
-            flex: 1;
-            min-width: 300px;
-            position: relative;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-            transform: rotate(-2deg);
-            transition: var(--transition);
+        .hero::after {
+            content: ""; position: absolute; z-index: -1;
+            width: 480px; height: 480px; border-radius: 50%;
+            left: -220px; bottom: -280px;
+            background: radial-gradient(circle, rgba(125, 190, 160, 0.2), rgba(125, 190, 160, 0) 70%);
         }
-        
-        .game-screenshot:hover {
-            transform: rotate(0) scale(1.03);
+        .hero-grid {
+            display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 66px; align-items: center;
         }
-        
-        .game-screenshot img {
-            width: 100%;
-            display: block;
-            border-radius: 20px;
+        .hero h1 {
+            font-size: clamp(2.5rem, 5.2vw, 4.25rem); line-height: 1.16;
+            letter-spacing: -0.055em; font-weight: 800; margin: 0 0 24px;
         }
-        
-        .screenshot-label {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: rgba(255, 255, 255, 0.85);
-            padding: 10px;
-            text-align: center;
-            font-weight: bold;
-            color: var(--dark);
+        .hero h1 em {
+            font-style: normal;
+            background: linear-gradient(100deg, #ff8a5b, #e9a34f 55%, #63a98a);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
         }
-        
-        /* 游戏特色 */
-        .features {
-            background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
-            padding: 4rem 1rem;
-            color: white;
-            border-radius: 20px;
-            margin: 2rem auto;
+        .hero-lead {
+            font-size: 1.1rem; color: var(--muted); max-width: 520px; margin: 0 0 30px;
         }
-        
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            position: relative;
-        }
-        
-        .section-title::after {
-            content: "";
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 4px;
-            background: white;
-            border-radius: 2px;
-        }
-        
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-        
-        .feature-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            padding: 2rem;
-            border-radius: 15px;
-            text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: var(--transition);
-        }
-        
-        .feature-card:hover {
-            transform: translateY(-10px);
-            background: rgba(255, 255, 255, 0.15);
-        }
-        
-        .feature-icon {
-            font-size: 3rem;
-            margin-bottom: 1.5rem;
-            display: inline-block;
-        }
-        
-        /* 工作室介绍 */
-        .studio-section {
-            padding: 4rem 1rem;
-            text-align: center;
-        }
-        
-        .team-photos {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 2rem;
-            flex-wrap: wrap;
-        }
-        
-        .team-member {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background: var(--light);
-            border: 3px solid var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-        }
-        
-        /* 下载区域 */
-        .download-cta {
-            text-align: center;
-            padding: 4rem 1rem;
-            background: url('https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover;
-            border-radius: 20px;
-            margin: 2rem 0;
-            color: white;
-            position: relative;
-        }
-        
-        .download-cta::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(58, 58, 90, 0.85);
-            border-radius: 20px;
-        }
-        
-        .cta-content {
-            position: relative;
-            z-index: 2;
-        }
-        
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
         .btn {
-            display: inline-block;
-            background: var(--primary);
-            color: white;
-            padding: 15px 35px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1.2rem;
-            margin: 20px 10px;
-            transition: var(--transition);
-            border: none;
-            box-shadow: 0 8px 20px rgba(255, 158, 109, 0.4);
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            min-height: 48px; padding: 0 24px; border-radius: 999px;
+            font-weight: 700; font-size: 0.95rem; border: 1px solid transparent;
+            transition: transform 0.25s var(--ease), box-shadow 0.25s, background 0.25s, color 0.25s;
+            cursor: pointer;
         }
-        
-        .btn:hover {
-            background: white;
-            color: var(--primary);
-            transform: translateY(-5px);
-            box-shadow: 0 12px 25px rgba(255, 158, 109, 0.6);
+        .btn-primary { background: var(--brand); color: white; box-shadow: 0 10px 24px rgba(255, 138, 91, 0.28); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 30px rgba(255, 138, 91, 0.36); background: var(--brand-dark); }
+        .btn-ghost { background: var(--paper); border-color: var(--line); color: var(--ink); }
+        .btn-ghost:hover { transform: translateY(-3px); border-color: var(--brand); color: var(--brand-dark); }
+        .hero-meta {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px;
+            margin-top: 34px; color: var(--muted); font-size: 0.85rem;
         }
-        
-        .app-stores {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 30px;
-            flex-wrap: wrap;
+        .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+        .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); display: inline-block; }
+
+        .hero-art { position: relative; min-height: 470px; }
+        .art-card {
+            position: absolute; border-radius: 22px; overflow: hidden;
+            background: var(--paper); border: 6px solid var(--paper);
+            box-shadow: var(--shadow-lg); transition: transform 0.5s var(--ease);
         }
-        
-        .store-btn {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 12px;
-            padding: 15px 25px;
-            min-width: 180px;
-            transition: var(--transition);
+        .art-card img { width: 100%; height: 100%; object-fit: cover; }
+        .art-card--main { width: 82%; top: 28px; right: 0; transform: rotate(2.5deg); z-index: 3; }
+        .art-card--main img { aspect-ratio: 1024 / 500; }
+        .art-card--left { width: 46%; left: 0; top: 176px; transform: rotate(-8deg); z-index: 2; }
+        .art-card--left img { aspect-ratio: 1024 / 500; }
+        .art-card--bottom { width: 52%; right: 5%; top: 268px; transform: rotate(6deg); z-index: 4; }
+        .art-card--bottom img { aspect-ratio: 1; }
+        .art-card:hover { transform: rotate(0deg) translateY(-8px) scale(1.02); z-index: 5; }
+        .art-badge {
+            position: absolute; z-index: 6; left: 14%; top: 10px;
+            background: var(--ink); color: white; font-size: 0.78rem; font-weight: 700;
+            border-radius: 999px; padding: 9px 16px; box-shadow: var(--shadow-md);
+            transform: rotate(-4deg);
         }
-        
-        .store-btn:hover {
-            background: rgba(255, 255, 255, 0.3);
-            transform: scale(1.05);
+        .art-sticker {
+            position: absolute; z-index: 6; left: 3%; bottom: 20px;
+            background: #fff; border-radius: 16px; padding: 12px 16px;
+            box-shadow: var(--shadow-md); transform: rotate(-5deg);
+            font-size: 0.8rem; font-weight: 700; color: var(--ink);
         }
-        
-        /* 页脚 */
-        footer {
-            text-align: center;
-            padding: 3rem 0;
-            margin-top: 3rem;
-            color: var(--dark);
-            border-top: 1px solid rgba(0,0,0,0.05);
+        .art-sticker span { display: block; color: var(--muted); font-weight: 500; font-size: 0.72rem; }
+
+        /* ---------- 游戏卡片 ---------- */
+        .games-section { padding: 64px 0 92px; }
+        .game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .game-card {
+            display: flex; flex-direction: column; background: var(--paper);
+            border: 1px solid var(--line); border-radius: 24px; overflow: hidden;
+            box-shadow: var(--shadow-sm); transition: transform 0.4s var(--ease), box-shadow 0.4s, border-color 0.4s;
         }
-        
-        /* 页脚法律信息链接 */
-        .footer-legal {
-            margin-top: 0.75rem;
-            font-size: 0.9rem;
-            opacity: 0.75;
+        .game-card:hover {
+            transform: translateY(-8px); border-color: color-mix(in srgb, var(--accent), transparent 55%);
+            box-shadow: var(--shadow-md);
         }
-        
-        .footer-legal a {
-            color: inherit;
-            text-decoration: none;
-            border-bottom: 1px solid rgba(0,0,0,0.15);
-            transition: var(--transition);
+        .card-media { position: relative; overflow: hidden; background: #eee7db; }
+        .card-media img { width: 100%; aspect-ratio: 1024 / 500; object-fit: cover; transition: transform 0.6s var(--ease); }
+        .game-card:hover .card-media img { transform: scale(1.05); }
+        .card-badge {
+            position: absolute; top: 14px; left: 14px; background: rgba(255, 255, 255, 0.92);
+            color: var(--ink); font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px;
         }
-        
-        .footer-legal a:hover {
-            color: var(--primary);
-            border-bottom-color: var(--primary);
+        .card-body { padding: 24px 24px 22px; display: flex; flex-direction: column; flex: 1; }
+        .card-index { font-size: 0.72rem; letter-spacing: 0.18em; font-weight: 800; color: var(--accent); }
+        .card-body h3 { margin: 6px 0 2px; font-size: 1.5rem; letter-spacing: -0.02em; }
+        .card-en { color: var(--muted); font-size: 0.68rem; letter-spacing: 0.16em; font-weight: 700; text-transform: uppercase; }
+        .card-desc { color: var(--muted); font-size: 0.94rem; margin: 14px 0 18px; flex: 1; }
+        .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .tag-list span {
+            font-size: 0.75rem; padding: 5px 11px; border-radius: 8px;
+            background: color-mix(in srgb, var(--accent), transparent 88%);
+            color: color-mix(in srgb, var(--accent), #222 25%);
+            font-weight: 600;
         }
-        
-        .footer-legal .sep {
-            margin: 0 10px;
-            opacity: 0.5;
+        .card-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.9rem; color: var(--accent); }
+        .card-link .arrow { transition: transform 0.3s var(--ease); }
+        .game-card:hover .arrow { transform: translateX(5px); }
+
+        /* ---------- 游戏详情 ---------- */
+        .game-detail { padding: 90px 0; position: relative; overflow: hidden; }
+        .game-detail::before {
+            content: ""; position: absolute; inset: 0; z-index: -1;
+            background: linear-gradient(120deg, color-mix(in srgb, var(--accent), transparent 94%), transparent 62%);
         }
-        
-        /* 响应式设计 */
-        @media (max-width: 768px) {
-            .game-title {
-                font-size: 2.2rem;
-            }
-            
-            .tagline {
-                font-size: 1.4rem;
-            }
-            
-            .game-intro {
-                flex-direction: column;
-            }
-            
-            .game-screenshot {
-                transform: rotate(0);
-            }
+        .game-detail + .game-detail { border-top: 1px solid var(--line); }
+        .detail-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+        .game-detail.reverse .detail-visual { order: -1; }
+        .detail-kicker { color: var(--accent); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.12em; margin-bottom: 18px; }
+        .detail-copy h2 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.25; letter-spacing: -0.04em; margin: 0 0 20px; }
+        .detail-lead { font-size: 1.02rem; color: #565a65; margin: 0 0 24px; max-width: 500px; }
+        .feature-list { list-style: none; padding: 0; margin: 0 0 30px; display: grid; gap: 13px; }
+        .feature-list li { display: flex; align-items: flex-start; gap: 11px; font-size: 0.95rem; color: #4c505b; }
+        .feature-list li::before {
+            content: ""; flex: 0 0 auto; width: 20px; height: 20px; margin-top: 4px; border-radius: 50%;
+            background: color-mix(in srgb, var(--accent), transparent 84%);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 7' fill='none' stroke='%2324262d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-size: cover;
         }
-        
-        /* 动物元素装饰 */
-        .animal {
-            position: absolute;
-            font-size: 2rem;
-            z-index: -1;
-            opacity: 0.1;
-            animation: float 15s infinite linear;
+        .play-box {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+            padding: 16px 18px; background: var(--paper); border: 1px solid var(--line);
+            border-radius: 16px; box-shadow: var(--shadow-sm); max-width: 500px;
         }
-        
-        @keyframes float {
-            0% { transform: translate(0, 0) rotate(0deg); }
-            100% { transform: translate(100vw, -100vh) rotate(360deg); }
+        .play-box .hint { flex: 1 1 100%; font-size: 0.86rem; color: var(--muted); }
+        .play-box .hint strong { color: var(--ink); }
+        .store-link, .copy-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            border-radius: 999px; padding: 10px 18px; font-weight: 700; font-size: 0.86rem;
+            cursor: pointer; transition: transform 0.25s var(--ease), filter 0.25s, background 0.25s;
+        }
+        .store-link { background: var(--accent); color: white; }
+        .store-link:hover { transform: translateY(-2px); filter: brightness(1.06); }
+        .copy-btn { border: 1px solid color-mix(in srgb, var(--accent), transparent 55%); background: transparent; color: color-mix(in srgb, var(--accent), #222 20%); }
+        .copy-btn:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--accent), transparent 90%); }
+
+        .detail-visual { position: relative; min-height: 450px; display: grid; place-items: center; }
+        .visual-glow {
+            position: absolute; width: 88%; aspect-ratio: 1; border-radius: 50%;
+            background: radial-gradient(circle, color-mix(in srgb, var(--accent), transparent 78%), transparent 68%);
+        }
+        .phone-shot {
+            position: relative; z-index: 2; width: min(280px, 58%);
+            border-radius: 28px; border: 7px solid #fff; box-shadow: var(--shadow-lg);
+            transform: rotate(-2.5deg);
+        }
+        .phone-shot.back {
+            position: absolute; z-index: 1; width: min(240px, 50%);
+            left: 4%; top: 8%; transform: rotate(7deg); opacity: 0.92;
+        }
+        .phone-shot.front { transform: rotate(2deg); margin-left: 18%; }
+        .float-chip {
+            position: absolute; z-index: 3; right: 2%; bottom: 8%;
+            background: #fff; border-radius: 14px; padding: 11px 16px;
+            box-shadow: var(--shadow-md); font-size: 0.8rem; font-weight: 700; transform: rotate(-3deg);
+        }
+        .float-chip small { display: block; font-weight: 500; color: var(--muted); font-size: 0.7rem; }
+        .tile-stage { position: relative; z-index: 2; width: min(420px, 92%); height: 420px; }
+        .tile {
+            position: absolute; border-radius: 24px; overflow: hidden;
+            border: 6px solid #fff; box-shadow: var(--shadow-lg); background: #fff;
+            transition: transform 0.45s var(--ease);
+        }
+        .tile img { width: 100%; height: 100%; object-fit: cover; }
+        .tile--main { width: 76%; aspect-ratio: 1; top: 2%; right: 0; transform: rotate(3deg); z-index: 3; }
+        .tile--a { width: 44%; aspect-ratio: 1; left: 0; top: 30%; transform: rotate(-8deg); z-index: 2; }
+        .tile--b { width: 46%; aspect-ratio: 1; right: 2%; bottom: 0; transform: rotate(7deg); z-index: 4; }
+        .tile:hover { transform: rotate(0) translateY(-6px); z-index: 5; }
+
+        /* ---------- 工作室 ---------- */
+        .about-section { padding: 96px 0; background: var(--paper); border-top: 1px solid var(--line); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 70px; align-items: start; }
+        .about-section .section-head { margin-bottom: 0; }
+        .about-text p { color: #555965; font-size: 1.02rem; margin: 0 0 18px; }
+        .value-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; }
+        .value-item { border: 1px solid var(--line); border-radius: 18px; padding: 22px 20px; background: var(--cream); }
+        .value-item .icon { font-size: 1.5rem; margin-bottom: 8px; }
+        .value-item h3 { font-size: 1rem; margin: 0 0 6px; }
+        .value-item p { font-size: 0.83rem; color: var(--muted); margin: 0; line-height: 1.65; }
+
+        /* ---------- 联系与页脚 ---------- */
+        .contact-section { padding: 84px 0; }
+        .contact-panel {
+            background: linear-gradient(135deg, #2b2d36, #3b3541);
+            color: white; border-radius: 28px; padding: 56px 48px;
+            display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;
+            box-shadow: var(--shadow-md); position: relative; overflow: hidden;
+        }
+        .contact-panel::after {
+            content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%;
+            right: -120px; top: -190px;
+            background: radial-gradient(circle, rgba(255, 154, 106, 0.32), transparent 70%);
+        }
+        .contact-panel h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin: 0 0 12px; letter-spacing: -0.03em; }
+        .contact-panel p { color: rgba(255, 255, 255, 0.72); margin: 0; max-width: 530px; }
+        .contact-panel .btn { position: relative; z-index: 1; background: var(--brand); }
+        .site-footer { padding: 42px 0 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+        .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+        .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 800; }
+        .footer-top nav { display: flex; flex-wrap: wrap; gap: 20px; }
+        .footer-top nav a:hover { color: var(--brand-dark); }
+        .footer-bottom { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+        /* ---------- 动效 ---------- */
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+        .reveal.in-view { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+            .reveal { opacity: 1; transform: none; }
+        }
+
+        /* ---------- 响应式 ---------- */
+        @media (max-width: 980px) {
+            .hero-grid, .detail-inner, .about-grid { grid-template-columns: 1fr; gap: 48px; }
+            .hero-art { min-height: 430px; max-width: 560px; width: 100%; margin-inline: auto; }
+            .game-grid { grid-template-columns: repeat(2, 1fr); }
+            .detail-visual { min-height: 420px; }
+            .game-detail.reverse .detail-visual { order: 0; }
+            .detail-copy { max-width: 640px; }
+        }
+        @media (max-width: 680px) {
+            .container { width: min(100% - 32px, 1120px); }
+            .nav { height: 64px; }
+            .nav-links { gap: 14px; font-size: 0.82rem; }
+            .nav-links a:not(.nav-contact) { display: none; }
+            .hero { padding: 56px 0 46px; }
+            .hero-art { min-height: 360px; }
+            .art-card { border-width: 4px; }
+            .art-card--main { top: 20px; width: 88%; }
+            .art-card--left { top: 138px; width: 50%; }
+            .art-card--bottom { top: 216px; width: 56%; }
+            .art-badge { left: 6%; top: 0; }
+            .art-sticker { bottom: 0; }
+            .games-section, .game-detail, .about-section, .contact-section { padding: 62px 0; }
+            .game-grid { grid-template-columns: 1fr; }
+            .section-head { margin-bottom: 34px; }
+            .detail-visual { min-height: 380px; }
+            .tile-stage { height: 360px; }
+            .value-grid { grid-template-columns: 1fr; }
+            .contact-panel { padding: 38px 28px; border-radius: 22px; }
+            .footer-bottom { flex-direction: column; }
         }
     </style>
 </head>
 <body>
-    <!-- 装饰性动物元素 -->
-    <div class="animal" style="top:10%; left:5%;">🐼</div>
-    <div class="animal" style="top:20%; left:90%;">🐯</div>
-    <div class="animal" style="top:40%; left:15%;">🐵</div>
-    <div class="animal" style="top:70%; left:80%;">🦊</div>
-    <div class="animal" style="top:85%; left:10%;">🐰</div>
-    
-    <div class="container">
-        <header>
-            <div class="logo">
-                <div class="logo-icon">🌞</div>
-                <span>MorningStudio</span>
-            </div>
-            <p class="tagline">创造欢乐消除体验的游戏工作室</p>
-            <a href="#game" class="btn">探索我们的游戏</a>
-        </header>
-        
-        <!-- 游戏介绍部分 -->
-        <section id="game" class="game-intro">
-            <div class="game-info">
-                <h2 class="game-title">动物囤囤乐</h2>
-                <p style="font-size: 1.2rem; margin-bottom: 1.5rem; line-height: 1.8;">
-                    欢迎来到《动物囤囤乐》的奇妙世界！这是一款充满欢乐的三消益智游戏，你将与可爱的动物伙伴们一起踏上收集之旅。通过匹配三个或更多相同动物方块来清除关卡，解锁特殊道具，挑战数百个精心设计的关卡！
-                </p>
-                <ul style="padding-left: 20px; margin-bottom: 2rem;">
-                    <li style="margin-bottom: 10px;">🎮 简单易上手的消除玩法</li>
-                    <li style="margin-bottom: 10px;">🦁 30+种可爱动物角色收集</li>
-                    <li style="margin-bottom: 10px;">🌟 500+个精心设计的挑战关卡</li>
-                    <li style="margin-bottom: 10px;">🎉 每日任务和特别活动</li>
-                </ul>
-                <a href="#download" class="btn">立即下载</a>
-            </div>
-            
-            <div class="game-screenshot">
-                <!-- 游戏截图占位符 -->
-                <div style="background: linear-gradient(135deg, var(--primary), var(--secondary)); height: 400px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem;">
-                    游戏截图预览
-                </div>
-                <div class="screenshot-label">《动物囤囤乐》关卡示例</div>
-            </div>
-        </section>
-        
-        <!-- 游戏特色 -->
-        <section class="features">
-            <h2 class="section-title">游戏特色</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">🎯</div>
-                    <h3>挑战性关卡</h3>
-                    <p>超过500个精心设计的关卡，难度逐渐提升，每个关卡都有独特的目标和挑战</p>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">🦄</div>
-                    <h3>可爱动物角色</h3>
-                    <p>收集30多种独特可爱的动物角色，每个角色都有特殊能力和动画效果</p>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">✨</div>
-                    <h3>强力道具</h3>
-                    <p>解锁和升级特殊道具，帮助你克服困难关卡，创造炫酷消除效果</p>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">🏆</div>
-                    <h3>社交竞赛</h3>
-                    <p>与好友比拼高分，参加每周联赛，赢取独家奖励和称号</p>
-                </div>
-            </div>
-        </section>
-        
-        <!-- 工作室介绍 -->
-        <section class="studio-section">
-            <h2 class="section-title" style="color: var(--dark);">关于MorningStudio</h2>
-            <p style="max-width: 800px; margin: 0 auto 2rem; font-size: 1.2rem; line-height: 1.8;">
-                成立于2023年，MorningStudio是一支充满激情的独立游戏开发团队。我们专注于创造轻松愉快、适合全年龄段的休闲游戏体验。
-                我们的使命是通过精心设计的游戏，为玩家带来每天的快乐时刻，就像清晨的阳光一样温暖人心。
-            </p>
-            
-            <div class="team-photos">
-                <div class="team-member">👨‍💻</div>
-                <div class="team-member">👩‍🎨</div>
-                <div class="team-member">👨‍🎨</div>
-                <div class="team-member">👩‍💻</div>
-            </div>
-        </section>
-        
-        <!-- 下载区域 -->
-        <section id="download" class="download-cta">
-            <div class="cta-content">
-                <h2 class="section-title" style="color: white;">立即体验动物囤囤乐</h2>
-                <p style="font-size: 1.3rem; max-width: 600px; margin: 0 auto 2rem;">
-                    加入数百万玩家的欢乐消除之旅！免费下载，随时随地享受动物消除的乐趣。
-                </p>
-                <a href="#" class="btn">立即下载</a>
-                
-                <div class="app-stores">
-                    <a href="#" class="store-btn">
-                        <div style="font-weight: bold; font-size: 1.2rem;">App Store</div>
-                        <div>iOS用户下载</div>
-                    </a>
-                    <a href="#" class="store-btn">
-                        <div style="font-weight: bold; font-size: 1.2rem;">Google Play</div>
-                        <div>Android用户下载</div>
-                    </a>
-                </div>
-            </div>
-        </section>
-        
-        <footer>
-            <div class="logo" style="font-size: 2rem; justify-content: center; margin-bottom: 1rem;">
-                <div class="logo-icon">🌞</div>
-                <span>MorningStudio</span>
-            </div>
-            <p>创造欢乐的游戏体验</p>
-            
-            <p>© 2025 MorningStudio. 保留所有权利。</p>
-            <p><small>动物囤囤乐是MorningStudio的注册商标</small></p>
-            <p class="footer-legal">
-                <a href="privacy_zh.html">隐私政策</a>
-                <span class="sep">|</span>
-                <a href="privacy_en.html">Privacy Policy</a>
-                <span class="sep">|</span>
-                <a href="mailto:13268300283@163.com">13268300283@163.com</a>
-            </p>
-        </footer>
-    </div>
+<a class="skip-link" href="#main">跳到主要内容</a>
 
-    <script>
-        // 页面加载效果
-        document.addEventListener('DOMContentLoaded', function() {
-            // 延迟加载动画
-            setTimeout(function() {
-                document.querySelector('.game-screenshot').style.opacity = '1';
-                document.querySelector('.game-screenshot').style.transform = 'rotate(-2deg)';
-                
-                // 特色卡片动画
-                const features = document.querySelectorAll('.feature-card');
-                features.forEach((card, index) => {
-                    setTimeout(() => {
-                        card.style.opacity = '1';
-                        card.style.transform = 'translateY(0)';
-                    }, 200 * index);
-                });
-            }, 300);
+<header class="site-header" id="top">
+    <nav class="nav container" aria-label="主导航">
+        <a class="brand" href="#top" aria-label="MorningStudio 首页">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-name">MorningStudio<small>MAKE PLAY SIMPLE</small></span>
+        </a>
+        <div class="nav-links">
+            <a href="#games">游戏作品</a>
+            <a href="#pindou">游戏详情</a>
+            <a href="#about">关于我们</a>
+            <a class="nav-contact" href="#contact">联系我们</a>
+        </div>
+    </nav>
+</header>
+
+<main id="main">
+    <!-- 首屏 -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-copy reveal">
+                <div class="eyebrow">MORNINGSTUDIO · 休闲游戏</div>
+                <h1>把碎片时间，<br>拼成<em>小小的快乐</em>。</h1>
+                <p class="hero-lead">三款轻松上手的休闲游戏：拼出一幅画，拼回一首诗，叠出一次爽快消除。随时开始，随时收获一点成就感。</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#games">浏览游戏作品 <span aria-hidden="true">↓</span></a>
+                    <a class="btn btn-ghost" href="#about">了解工作室</a>
+                </div>
+                <div class="hero-meta">
+                    <span><i class="dot" aria-hidden="true"></i> 3 款在玩</span>
+                    <span><i class="dot" aria-hidden="true"></i> 微信小游戏</span>
+                    <span><i class="dot" aria-hidden="true"></i> Google Play 可下载</span>
+                    <span><i class="dot" aria-hidden="true"></i> 免费 · 休闲益智</span>
+                </div>
+            </div>
+            <div class="hero-art reveal" aria-label="三款游戏宣传图">
+                <div class="art-badge">三款作品 · 持续更新</div>
+                <div class="art-card art-card--left"><img src="assets/games/feihua-cover.webp" alt="飞花诗词宣传图" loading="eager"></div>
+                <div class="art-card art-card--main"><img src="assets/games/pindou-cover.webp" alt="拼豆工坊宣传图" loading="eager"></div>
+                <div class="art-card art-card--bottom"><img src="assets/games/stack-cover.webp" alt="叠个三消宣传图" loading="eager"></div>
+                <div class="art-sticker">MorningStudio<span>每一局，都有一点小确幸</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 游戏卡片 -->
+    <section class="games-section" id="games">
+        <div class="container">
+            <div class="section-head reveal">
+                <div class="eyebrow">OUR GAMES</div>
+                <h2>三款游戏，三种心情</h2>
+                <p>安静地拼一幅画，慢慢地拼一首诗，或者来一场停不下来的消除。总有一款适合此刻的你。</p>
+            </div>
+            <div class="game-grid">
+                <a class="game-card reveal" href="#pindou" style="--accent:#e79a55">
+                    <div class="card-media">
+                        <img src="assets/games/pindou-cover.webp" alt="拼豆工坊：像素拼豆艺术" loading="lazy">
+                        <span class="card-badge">治愈拼图</span>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-index">01 / PINDOU</span>
+                        <h3>拼豆工坊</h3>
+                        <span class="card-en">Pixel Bead Workshop</span>
+                        <p class="card-desc">一颗一颗，把小猫、甜点与小风景拼成像素画，完成后摆进自己的画廊。</p>
+                        <div class="tag-list"><span>拼豆填色</span><span>图鉴收集</span><span>治愈</span></div>
+                        <span class="card-link">查看游戏 <span class="arrow" aria-hidden="true">→</span></span>
+                    </div>
+                </a>
+                <a class="game-card reveal" href="#feihua" style="--accent:#9a7551">
+                    <div class="card-media">
+                        <img src="assets/games/feihua-cover.webp" alt="飞花诗词：国风诗词消除" loading="lazy">
+                        <span class="card-badge">国风诗词</span>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-index">02 / POETRY</span>
+                        <h3>飞花诗词</h3>
+                        <span class="card-en">Feihua Poetry</span>
+                        <p class="card-desc">在散落的汉字里找出完整诗句，连对即消除，把千年的诗拼回指尖。</p>
+                        <div class="tag-list"><span>连词成诗</span><span>水墨国风</span><span>静心</span></div>
+                        <span class="card-link">查看游戏 <span class="arrow" aria-hidden="true">→</span></span>
+                    </div>
+                </a>
+                <a class="game-card reveal" href="#stackmatch" style="--accent:#5fa46f">
+                    <div class="card-media">
+                        <img src="assets/games/stack-cover.webp" alt="叠个三消：层叠式三消" loading="lazy">
+                        <span class="card-badge">堆叠消除</span>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-index">03 / STACK</span>
+                        <h3>叠个三消</h3>
+                        <span class="card-en">Stack Match</span>
+                        <p class="card-desc">卡牌一层层叠起来，找准相同的图案，三张连消，越叠越上头。</p>
+                        <div class="tag-list"><span>三消</span><span>连锁爽感</span><span>好友榜</span></div>
+                        <span class="card-link">查看游戏 <span class="arrow" aria-hidden="true">→</span></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 详情 01 -->
+    <section class="game-detail" id="pindou" style="--accent:#e79a55">
+        <div class="container detail-inner">
+            <div class="detail-copy reveal">
+                <div class="detail-kicker">01 · 拼豆工坊</div>
+                <h2>一颗一颗，<br>拼出迷你世界</h2>
+                <p class="detail-lead">跟着参考图，在钉板上把彩色拼豆放回正确的位置。完成一幅画，就把它收进画廊——从毛茸茸的小猫到甜点和风景，每一幅都值得被摆上展示架。</p>
+                <ul class="feature-list">
+                    <li>按图填豆，轻松上手，也能慢慢玩出耐心</li>
+                    <li>动物、甜点、自然等多组主题图鉴</li>
+                    <li>完成作品自动入画廊，随时回头欣赏</li>
+                    <li>提示与道具，卡住的时候帮你继续推进</li>
+                </ul>
+                <div class="play-box">
+                    <a class="store-link" href="https://play.google.com/store/apps/details?id=com.morningstudio.pixel_beads" target="_blank" rel="noopener noreferrer">Google Play 下载 <span aria-hidden="true">↗</span></a>
+                    <button class="copy-btn" type="button" data-name="拼豆解压屋">复制微信游戏名</button>
+                    <span class="hint">微信用户可搜索 <strong>「拼豆解压屋」</strong> 直接游玩</span>
+                </div>
+            </div>
+            <div class="detail-visual reveal">
+                <span class="visual-glow" aria-hidden="true"></span>
+                <img class="phone-shot back" src="assets/games/pindou-gallery.webp" alt="拼豆工坊画廊界面（Google Play 截图）" loading="lazy">
+                <img class="phone-shot front" src="assets/games/pindou-play.webp" alt="拼豆工坊实机拼豆画面（Google Play 截图）" loading="lazy">
+                <div class="float-chip">完成一幅，收藏一幅<small>画廊里的每一张都可爱</small></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 详情 02 -->
+    <section class="game-detail reverse" id="feihua" style="--accent:#9a7551">
+        <div class="container detail-inner">
+            <div class="detail-copy reveal">
+                <div class="detail-kicker">02 · 飞花诗词</div>
+                <h2>散落的字，<br>自会找到彼此</h2>
+                <p class="detail-lead">把千年的诗，拼回指尖。从乱序的字堆里找出经典诗句，按顺序连成完整一句即可消除；连对得越多，诗的味道就越浓。</p>
+                <ul class="feature-list">
+                    <li>连词成诗：从散字中拼回完整名句</li>
+                    <li>边玩边重温耳熟能详的诗词</li>
+                    <li>水墨国风画面，节奏安静从容</li>
+                    <li>关卡循序渐进，越玩越顺手</li>
+                </ul>
+                <div class="play-box">
+                    <a class="store-link" href="https://play.google.com/store/apps/details?id=com.moringstudio.feihua" target="_blank" rel="noopener noreferrer">Google Play 下载 <span aria-hidden="true">↗</span></a>
+                    <button class="copy-btn" type="button" data-name="飞花诗词">复制游戏名</button>
+                    <span class="hint">微信用户可搜索 <strong>「飞花诗词」</strong> 直接游玩</span>
+                </div>
+            </div>
+            <div class="detail-visual reveal">
+                <span class="visual-glow" aria-hidden="true"></span>
+                <img class="phone-shot back" src="assets/games/feihua-detail.webp" alt="飞花诗词菜单画面（Google Play 截图）" loading="lazy">
+                <img class="phone-shot front" src="assets/games/feihua-play.webp" alt="飞花诗词连字消除画面（Google Play 截图）" loading="lazy">
+                <div class="float-chip">曲项向天歌<small>连对一句，消除一片</small></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 详情 03 -->
+    <section class="game-detail" id="stackmatch" style="--accent:#5fa46f">
+        <div class="container detail-inner">
+            <div class="detail-copy reveal">
+                <div class="detail-kicker">03 · 叠个三消</div>
+                <h2>叠起来，<br>消个痛快</h2>
+                <p class="detail-lead">经典三消加点新花样：卡牌会一层层叠起来。看清哪些牌被压住，选准三张相同图案，一次消除，把下面的牌放出来。</p>
+                <ul class="feature-list">
+                    <li>层叠棋盘，多想一步才连得顺</li>
+                    <li>连锁消除与爽快反馈，越玩越上头</li>
+                    <li>水果、动物等可爱图案，轻松解压</li>
+                    <li>好友排行榜，和朋友们比一比</li>
+                </ul>
+                <div class="play-box">
+                    <a class="store-link" href="https://play.google.com/store/apps/details?id=com.morningstudio.tripletile" target="_blank" rel="noopener noreferrer">Google Play 下载 <span aria-hidden="true">↗</span></a>
+                    <button class="copy-btn" type="button" data-name="叠个三消">复制游戏名</button>
+                    <span class="hint">微信用户可搜索 <strong>「叠个三消」</strong> 直接游玩</span>
+                </div>
+            </div>
+            <div class="detail-visual reveal">
+                <span class="visual-glow" aria-hidden="true"></span>
+                <div class="tile-stage">
+                    <div class="tile tile--a"><img src="assets/games/stack-play.webp" alt="叠个三消关卡画面（Google Play 截图）" loading="lazy"></div>
+                    <div class="tile tile--main"><img src="assets/games/stack-main.webp" alt="叠个三消 Google Play 实机截图" loading="lazy"></div>
+                    <div class="tile tile--b"><img src="assets/games/stack-burst.webp" alt="叠个三消开始界面（Google Play 截图）" loading="lazy"></div>
+                </div>
+                <div class="float-chip">三张一组，连消到底<small>小心被压住的牌哦</small></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工作室 -->
+    <section class="about-section" id="about">
+        <div class="container about-grid">
+            <div class="section-head reveal">
+                <div class="eyebrow">ABOUT US</div>
+                <h2>小而美的<br>休闲游戏工作室</h2>
+            </div>
+            <div class="about-text reveal">
+                <p>MorningStudio 是伟浩贸易有限公司旗下的游戏工作室，专注做轻松、好上手、适合碎片时间的休闲游戏。</p>
+                <p>我们相信，好玩不一定要复杂。一局几分钟，也能有一份小小的成就感——就像清晨的阳光，刚刚好。</p>
+                <div class="value-grid">
+                    <div class="value-item"><div class="icon" aria-hidden="true">🖐️</div><h3>好上手</h3><p>规则不用长篇说明，玩几秒就能明白。</p></div>
+                    <div class="value-item"><div class="icon" aria-hidden="true">🍃</div><h3>有回味</h3><p>轻松之外，留一点值得琢磨的小心思。</p></div>
+                    <div class="value-item"><div class="icon" aria-hidden="true">🔧</div><h3>持续打磨</h3><p>认真听玩家反馈，把体验一点点变好。</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系 -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-panel reveal">
+                <div>
+                    <h2>想找我们聊聊？</h2>
+                    <p>合作、反馈或任何关于游戏的问题，都欢迎来信。我们很期待听到你的想法。</p>
+                </div>
+                <a class="btn btn-primary" href="mailto:13268300283@163.com">发送邮件 <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-top">
+            <div class="footer-brand"><span class="brand-mark" aria-hidden="true"></span> MorningStudio</div>
+            <nav aria-label="页脚导航">
+                <a href="#games">游戏作品</a>
+                <a href="#about">关于我们</a>
+                <a href="privacy_zh.html">隐私政策</a>
+                <a href="privacy_en.html">Privacy Policy</a>
+                <a href="mailto:13268300283@163.com">联系我们</a>
+            </nav>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 MorningStudio · 伟浩贸易有限公司</span>
+            <span>拼豆工坊 · 飞花诗词 · 叠个三消</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+(function () {
+    const header = document.querySelector('.site-header');
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealItems = document.querySelectorAll('.reveal');
+    if (reduced || !('IntersectionObserver' in window)) {
+        revealItems.forEach(el => el.classList.add('in-view'));
+    } else {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealItems.forEach(el => observer.observe(el));
+    }
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const name = btn.dataset.name;
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(name);
+                } else {
+                    const field = document.createElement('textarea');
+                    field.value = name;
+                    field.style.position = 'fixed';
+                    field.style.opacity = '0';
+                    document.body.appendChild(field);
+                    field.select();
+                    document.execCommand('copy');
+                    field.remove();
+                }
+                const original = btn.textContent;
+                btn.textContent = '已复制 ✓';
+                setTimeout(() => { btn.textContent = original; }, 1800);
+            } catch (err) {
+                btn.textContent = '请手动复制游戏名';
+                setTimeout(() => { btn.textContent = '复制游戏名'; }, 2200);
+            }
         });
-    </script>
+    });
+})();
+</script>
 </body>
 </html>
